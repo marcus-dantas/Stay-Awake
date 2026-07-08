@@ -1,21 +1,16 @@
-import pyautogui
-import time
+"""Deprecated entry point kept for backward compatibility.
+
+Prefer the installed console command ``stay-awake`` or ``python -m stay_awake``.
+This shim lets the historical ``python src/awake.py`` invocation keep working.
+"""
+from __future__ import annotations
+
 import sys
-from datetime import datetime
-pyautogui.FAILSAFE = False
-numMin = None
-if ((len(sys.argv)<2) or sys.argv[1].isalpha() or int(sys.argv[1])<1):
-    numMin = 3
-else:
-    numMin = int(sys.argv[1])
-while(True):
-    x=0
-    while(x<numMin):
-        time.sleep(60)
-        x+=1
-    for i in range(0,200):
-        pyautogui.moveTo(0,i*4)
-    pyautogui.moveTo(1,1)
-    for i in range(0,3):
-        pyautogui.press("shift")
-    print("Movement made at {}".format(datetime.now().time()))
+from pathlib import Path
+
+# Make the sibling ``stay_awake`` package importable when run as a loose script.
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
+from stay_awake.cli import main  # noqa: E402
+
+raise SystemExit(main())
